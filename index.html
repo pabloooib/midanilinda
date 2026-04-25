@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Dani preciosa con poto lindo</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0b0c10;
+      --bg2:#14151c;
+      --pink:#ff7abf;
+      --rose:#ffb3d9;
+      --text:#e9eaf0;
+      --muted:#a7a9b7;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,system-ui;
+      color:var(--text);
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:22px;
+      overflow:hidden;
+    }
+
+    /* Flores */
+    .flower{
+      position:fixed;
+      top:-10vh;
+      pointer-events:none;
+      animation:fall linear forwards;
+      opacity:.9;
+    }
+
+    @keyframes fall{
+      to{transform:translateY(115vh) rotate(360deg)}
+    }
+
+    /* Tarjeta */
+    .card{
+      width:100%;
+      max-width:900px;
+      background:linear-gradient(180deg,#1c1d25,#161720);
+      border-radius:28px;
+      padding:32px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+      box-shadow:0 35px 95px rgba(0,0,0,.6);
+    }
+
+    @media(max-width:800px){
+      .card{grid-template-columns:1fr}
+    }
+
+    h1{
+      font-family:"Playfair Display",serif;
+      font-size:2.4rem;
+      margin-bottom:18px;
+    }
+
+    h1 span{color:var(--pink)}
+
+    .message{
+      color:var(--muted);
+      line-height:1.75;
+      margin-bottom:16px;
+    }
+
+    /* Player */
+    .player{
+      background:#171821;
+      border-radius:24px;
+      padding:24px;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+
+    .album{
+      display:grid;
+      grid-template-columns:90px 1fr;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .cover{
+      width:90px;
+      height:90px;
+      border-radius:14px;
+      background:radial-gradient(circle,#ffd1e8,#ff7abf,#5a1233);
+      box-shadow:0 14px 32px rgba(0,0,0,.45);
+    }
+
+    .song{font-weight:700}
+    .artist{color:var(--muted);font-size:.9rem}
+
+    .lyric{
+      margin-top:8px;
+      font-style:italic;
+      color:#ffc1de;
+      animation:fadeLyric 1.2s ease;
+    }
+
+    @keyframes fadeLyric{
+      from{opacity:0;transform:translateY(6px)}
+      to{opacity:1}
+    }
+
+    /* Botones */
+    .btn,
+    .spotify-btn{
+      display:block;
+      width:100%;
+      text-align:center;
+      border:none;
+      text-decoration:none;
+      border-radius:999px;
+      padding:14px 22px;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:16px;
+      transition:transform .2s ease;
+    }
+
+    .btn{
+      background:linear-gradient(135deg,var(--rose),var(--pink));
+      color:#111;
+      box-shadow:0 14px 36px rgba(255,122,191,.45);
+    }
+
+    .spotify-btn{
+      background:#1DB954;
+      color:#fff;
+      box-shadow:0 14px 36px rgba(29,185,84,.45);
+    }
+
+    .btn:hover,
+    .spotify-btn:hover{
+      transform:scale(1.06);
+    }
+
+    /* Mensaje oculto */
+    .final-message{
+      margin-top:22px;
+      padding:22px;
+      border-radius:22px;
+      background:#14151c;
+      color:#ffd6e8;
+      line-height:1.7;
+      text-align:center;
+      display:none;
+      animation:fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(12px)}
+      to{opacity:1}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- Texto -->
+  <div>
+    <h1>Para <span>Dani preciosa</span> 💖</h1>
+
+    <p class="message">
+      Esta canción no aparece aquí por casualidad.
+      Aparece porque transmite calma, ternura y una sensación dulce…
+      exactamente lo que se siente al pensar en ti.
+    </p>
+
+    <p class="message">
+      Fuiste mi casualidad más linda,
+      gracias por ser <em>my kind of woman</em>.
+    </p>
+
+    <button class="btn" onclick="showFinal()">
+      Haz caer flores 🌸
+    </button>
+
+    <div class="final-message" id="final">
+      💌<br>
+      Pabliño te quiere mucho.<br>
+      Y siempre va a guardar este detalle<br>
+      con el mismo cariño con el que lo hizo.
+    </div>
+  </div>
+
+  <!-- Player -->
+  <div class="player">
+    <div class="album">
+      <div class="cover"></div>
+      <div>
+        <div class="song">My Kind of Woman</div>
+        <div class="artist">Mac DeMarco</div>
+        <div class="lyric" id="lyric">You're my kind of woman</div>
+      </div>
+    </div>
+
+    <a
+      class="spotify-btn"
+      target="_blank"
+      href="https://open.spotify.com/intl-es/track/6jgkEbmQ2F2onEqsEhiliL?si=f932262dfeed4436"
+    >
+      🎧 Presiona aquí para escuchar la canción
+    </a>
+  </div>
+
+</div>
+
+<script>
+  // Letras románticas
+  const lyrics=[
+    "You're my kind of woman",
+    "Everything feels softer with you",
+    "Being close to you feels right",
+    "This song makes me think of you",
+    " Esto es para ti, Dani , mi corazon de pim pom"
+  ];
+  let i=0;
+  setInterval(()=>{
+    document.getElementById("lyric").textContent=lyrics[i%lyrics.length];
+    i++;
+  },3500);
+
+  // Flores
+  function spawnFlower(){
+    const f=document.createElement("div");
+    f.className="flower";
+    f.textContent="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.fontSize=(14+Math.random()*22)+"px";
+    f.style.animationDuration=(6+Math.random()*5)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),12000);
+  }
+
+  setInterval(spawnFlower,1000);
+
+  function showFinal(){
+    document.getElementById("final").style.display="block";
+    for(let j=0;j<30;j++) spawnFlower();
+  }
+</script>
+
+</body>
+</html>
