@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi vida, Dani ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-soft:#30282C;
+    --pink-deep:#30282C;
+    --lavender:#e2d6f7;
+    --lavender-deep:#c9b3ee;
+    --gold:#f0c56b;
+    --gold-soft:#fbe4ad;
+    --cream:#fffaf5;
+    --plum:#5a3b5d;
+    --plum-soft:#8a6a8d;
+    --white:#ffffff;
+    --shadow: 0 20px 60px rgba(154, 106, 156, 0.25);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    min-height:100vh;
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(160deg, var(--pink-soft) 0%, var(--lavender) 55%, var(--pink-soft) 100%);
+    color:var(--plum);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- Fondo decorativo animado ---------- */
+  #bg-decor{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .decor-item{
+    position:absolute;
+    opacity:0.75;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 0 6px rgba(240,197,107,0.35));
+  }
+  .decor-item.star{ animation: twinkle 3.5s ease-in-out infinite, drift 14s ease-in-out infinite; color:var(--gold); }
+  .decor-item.sparkle{ animation: twinkle 2.4s ease-in-out infinite, drift 10s ease-in-out infinite; color:var(--gold-soft); }
+  .decor-item.heart{ animation: floatUp linear infinite; color:var(--pink-deep); filter: drop-shadow(0 0 4px rgba(240,174,203,0.5)); }
+  .decor-item.skate{ animation: driftSlow 22s ease-in-out infinite; color:var(--lavender-deep); opacity:0.5; }
+
+  @keyframes twinkle{
+    0%,100%{ opacity:0.25; transform:scale(0.8) rotate(0deg); }
+    50%{ opacity:1; transform:scale(1.15) rotate(8deg); }
+  }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0px) translateX(0px); }
+    50%{ transform:translateY(-18px) translateX(10px); }
+  }
+  @keyframes driftSlow{
+    0%,100%{ transform:translateY(0) rotate(-6deg); }
+    50%{ transform:translateY(-25px) rotate(6deg); }
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) scale(0.7); opacity:0; }
+    10%{ opacity:0.8; }
+    90%{ opacity:0.6; }
+    100%{ transform:translateY(-100vh) scale(1.1); opacity:0; }
+  }
+
+  /* ---------- Layout general ---------- */
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:560px;
+    margin:0 auto;
+    padding:48px 20px 90px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:34px;
+  }
+
+  .eyebrow{
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--plum-soft);
+    text-align:center;
+  }
+
+  .quote-rotator{
+    text-align:center;
+    min-height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 10px;
+  }
+  .quote-rotator p{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--plum-soft);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  /* ---------- Tarjeta reproductor ---------- */
+  .player-card{
+    width:100%;
+    background: linear-gradient(180deg, var(--cream), #fff5fa);
+    border-radius:32px;
+    padding:38px 30px 32px;
+    box-shadow: var(--shadow);
+    border:1px solid rgba(255,255,255,0.7);
+    position:relative;
+    text-align:center;
+    backdrop-filter: blur(6px);
+  }
+
+  .player-card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:32px;
+    padding:1px;
+    background: linear-gradient(135deg, var(--gold-soft), var(--pink-deep), var(--lavender-deep));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity:0.6;
+    pointer-events:none;
+  }
+
+  .art-stage{
+    position:relative;
+    width:230px;
+    height:230px;
+    margin:0 auto 26px;
+  }
+
+  .vinyl{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background: radial-gradient(circle at center, #4b2f4f 0 14%, #351f38 15% 42%, #4b2f4f 43% 46%, #2c1a2e 47% 100%);
+    box-shadow: 0 12px 30px rgba(74,44,79,0.35);
+    transform: translateX(28px) scale(0.94);
+    transition: transform 0.6s ease;
+  }
+  .vinyl::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background: repeating-radial-gradient(circle at center, rgba(255,255,255,0.05) 0 2px, transparent 2px 5px);
+  }
+  .vinyl.spin{ animation: spin 6s linear infinite; }
+  .player-card.playing .vinyl{ transform: translateX(46px) scale(1); }
+
+  @keyframes spin{ from{ transform:translateX(46px) rotate(0deg);} to{ transform:translateX(46px) rotate(360deg);} }
+
+  .glow-ring{
+    position:absolute;
+    inset:-14px;
+    border-radius:50%;
+    background: conic-gradient(from 0deg, var(--gold-soft), transparent 30%, var(--pink-deep) 55%, transparent 75%, var(--gold-soft));
+    opacity:0;
+    filter: blur(10px);
+    transition: opacity 0.8s ease;
+    z-index:0;
+    animation: spin 8s linear infinite;
+  }
+  .player-card.playing .glow-ring{ opacity:0.55; }
+
+  .album-art{
+    position:relative;
+    width:190px;
+    height:190px;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow: 0 14px 34px rgba(90,59,93,0.3), 0 0 0 6px #fff;
+    z-index:2;
+  }
+  .album-art img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .sparkle-burst span{
+    position:absolute;
+    font-size:14px;
+    color:var(--gold);
+    opacity:0;
+    pointer-events:none;
+  }
+  .player-card.playing .sparkle-burst span{
+    animation: burst 2.6s ease-in-out infinite;
+  }
+  .sparkle-burst span:nth-child(1){ top:-6px; left:10%; animation-delay:0s; }
+  .sparkle-burst span:nth-child(2){ top:20%; right:-10px; animation-delay:0.6s; }
+  .sparkle-burst span:nth-child(3){ bottom:-4px; left:30%; animation-delay:1.2s; }
+  .sparkle-burst span:nth-child(4){ bottom:10%; right:6%; animation-delay:1.8s; }
+  @keyframes burst{
+    0%{ opacity:0; transform: scale(0.5) translateY(6px); }
+    50%{ opacity:1; transform: scale(1.1) translateY(-6px); }
+    100%{ opacity:0; transform: scale(0.6) translateY(-14px); }
+  }
+
+  .song-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--plum);
+    margin-bottom:6px;
+  }
+  .song-sub{
+    font-family:'Dancing Script', cursive;
+    font-size:19px;
+    color:var(--pink-deep);
+    font-weight:700;
+    margin-bottom:24px;
+  }
+
+  /* Controles */
+  .controls{ display:flex; flex-direction:column; gap:14px; align-items:center; }
+
+  .play-btn{
+    width:62px; height:62px;
+    border-radius:50%;
+    border:none;
+    background: linear-gradient(145deg, var(--gold-soft), var(--gold));
+    box-shadow: 0 10px 22px rgba(240,197,107,0.45);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position:relative;
+  }
+  .play-btn:hover{ transform:scale(1.06); }
+  .play-btn:active{ transform:scale(0.94); }
+  .play-btn svg{ width:24px; height:24px; fill:var(--plum); }
+  .icon-pause{ display:none; }
+  .player-card.playing .icon-play{ display:none; }
+  .player-card.playing .icon-pause{ display:block; }
+
+  .progress-row{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .time{ font-size:12px; color:var(--plum-soft); font-variant-numeric: tabular-nums; width:38px; }
+  .time.end{ text-align:right; }
+
+  input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    height:6px;
+    border-radius:6px;
+    background: linear-gradient(to right, var(--pink-deep) 0%, var(--pink-deep) 0%, #f1e2ee 0%, #f1e2ee 100%);
+    outline:none;
+    cursor:pointer;
+    flex:1;
+  }
+  #progress{ }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:15px; height:15px;
+    border-radius:50%;
+    background: var(--gold);
+    border:2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    cursor:pointer;
+    margin-top:0;
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:15px; height:15px;
+    border-radius:50%;
+    background: var(--gold);
+    border:2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    cursor:pointer;
+  }
+
+  .volume-row{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:2px;
+  }
+  .volume-row svg{ width:16px; height:16px; fill:var(--plum-soft); flex-shrink:0; }
+  #volume{ max-width:110px; margin-left:auto; }
+  #volume::-webkit-slider-thumb{ width:12px; height:12px; }
+
+  /* ---------- Botones de acción ---------- */
+  .action-btn{
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    letter-spacing:0.02em;
+    padding:15px 30px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    color:var(--plum);
+    background: linear-gradient(145deg, #fff, var(--pink-soft));
+    box-shadow: 0 10px 24px rgba(217,150,184,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .action-btn:hover{ transform:translateY(-2px); box-shadow: 0 14px 28px rgba(217,150,184,0.4); }
+  .action-btn:active{ transform:translateY(0); }
+
+  .action-btn.love{
+    background: linear-gradient(145deg, var(--gold-soft), var(--gold));
+    color:var(--plum);
+  }
+
+  /* ---------- Carta ---------- */
+  .letter{
+    width:100%;
+    background: var(--cream);
+    border-radius:28px;
+    padding:40px 34px;
+    box-shadow: var(--shadow);
+    position:relative;
+    overflow:hidden;
+    max-height:0;
+    opacity:0;
+    padding-top:0;
+    padding-bottom:0;
+    transition: max-height 0.8s ease, opacity 0.6s ease, padding 0.8s ease;
+  }
+  .letter.open{
+    max-height:900px;
+    opacity:1;
+    padding-top:40px;
+    padding-bottom:40px;
+  }
+  .letter::before{
+    content:"❝";
+    position:absolute;
+    top:6px; left:22px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:80px;
+    color:var(--pink-soft);
+    line-height:1;
+  }
+  .letter-heading{
+    font-family:'Dancing Script', cursive;
+    font-size:30px;
+    color:var(--pink-deep);
+    margin-bottom:18px;
+    text-align:center;
+  }
+  .letter-body{
+    font-family:'Cormorant Garamond', serif;
+    font-size:20px;
+    line-height:1.85;
+    color:var(--plum);
+    font-style:italic;
+    text-align:center;
+    position:relative;
+    z-index:1;
+  }
+  .letter-signature{
+    margin-top:24px;
+    text-align:center;
+    font-family:'Dancing Script', cursive;
+    font-size:24px;
+    color:var(--pink-deep);
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background: rgba(90,59,93,0.45);
+    backdrop-filter: blur(4px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.35s ease;
+  }
+  .modal-overlay.show{ opacity:1; pointer-events:auto; }
+
+  .modal-box{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    background: linear-gradient(180deg, #fff, var(--pink-soft));
+    border-radius:26px;
+    padding:32px 26px;
+    box-shadow: 0 30px 70px rgba(90,59,93,0.4);
+    overflow:hidden;
+    transform: scale(0.9) translateY(10px);
+    transition: transform 0.35s ease;
+  }
+  .modal-overlay.show .modal-box{ transform: scale(1) translateY(0); }
+
+  .modal-close{
+    position:absolute;
+    top:14px; right:16px;
+    background:none;
+    border:none;
+    font-size:20px;
+    color:var(--plum-soft);
+    cursor:pointer;
+  }
+
+  .modal-box h3{
+    font-family:'Dancing Script', cursive;
+    font-size:26px;
+    text-align:center;
+    color:var(--pink-deep);
+    margin-bottom:14px;
+  }
+
+  .modal-box textarea{
+    width:100%;
+    min-height:100px;
+    border-radius:16px;
+    border:1px solid var(--pink-soft);
+    background:#fff;
+    padding:14px;
+    font-family:'Quicksand', sans-serif;
+    font-size:14px;
+    color:var(--plum);
+    resize:none;
+    outline:none;
+  }
+  .modal-box textarea:focus{ border-color:var(--pink-deep); }
+
+  .modal-send{
+    margin-top:16px;
+    width:100%;
+    justify-content:center;
+  }
+
+  .heart-fx{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .heart-fx span{
+    position:absolute;
+    bottom:-20px;
+    font-size:18px;
+    color:var(--pink-deep);
+    animation: floatUp 3.2s ease-in forwards;
+  }
+
+  footer{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:20px 20px 40px;
+    font-family:'Dancing Script', cursive;
+    font-size:16px;
+    color:var(--plum-soft);
+  }
+
+  @media (max-width:420px){
+    .art-stage{ width:190px; height:190px; }
+    .album-art{ width:150px; height:150px; }
+    .song-title{ font-size:22px; }
+    .player-card{ padding:30px 20px 26px; }
+    .letter-body{ font-size:18px; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div id="bg-decor"></div>
+
+<div class="wrap">
+
+  <div class="eyebrow">Feliz Día de la Novia</div>
+
+  <div class="quote-rotator">
+    <p id="quote">"El amor verdadero es como las estrellas: no siempre las ves, pero siempre están ahí."</p>
+  </div>
+
+  <div class="player-card" id="playerCard">
+    <div class="art-stage">
+      <div class="glow-ring"></div>
+      <div class="vinyl" id="vinyl"></div>
+      <div class="album-art">
+        <img src="daniypablo.jpeg" alt="Dani y Pablo">
+      </div>
+      <div class="sparkle-burst">
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+      </div>
+    </div>
+
+    <h1 class="song-title">Arrullo De Estrellas</h1>
+    <p class="song-sub">De Pablo para mi vida, Dani ✨</p>
+
+    <div class="controls">
+      <button class="play-btn" id="playBtn" aria-label="Reproducir o pausar">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+
+      <div class="progress-row">
+        <span class="time" id="currentTime">0:00</span>
+        <input type="range" id="progress" min="0" max="100" value="0" step="0.1">
+        <span class="time end" id="duration">0:00</span>
+      </div>
+
+      <div class="volume-row">
+        <svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 00-2.5-4.03v8.06A4.5 4.5 0 0016.5 12z"/></svg>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+      </div>
+    </div>
+  </div>
+
+  <button class="action-btn" id="letterToggle">💌 Leer la carta</button>
+
+  <section class="letter" id="letter">
+    <p class="letter-heading">Para ti, mi vida</p>
+    <p class="letter-body">
+      Dani, mi vida:<br><br>
+      Te amo. Te dedico esta canción porque eres mi luz, mi paz y mi lugar seguro.
+      "Arrullo De Estrellas" de Zoé refleja exactamente lo que siento cuando estoy contigo:
+      esa magia única que ilumina todo a mi alrededor.<br><br>
+      Feliz Día de la Novia.
+    </p>
+    <p class="letter-signature">Con todo mi corazón, Pablo 🤍</p>
+  </section>
+
+  <button class="action-btn love" id="loveBtn">💛 Enviar un mensaje de amor</button>
+
+</div>
+
+<footer>hecho con amor para Dani ✨</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="heart-fx" id="heartFx"></div>
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+    <h3>Un mensaje para mi vida</h3>
+    <textarea id="loveMessage" placeholder="Escribe aquí lo que sientes...">Dani, mi vida, te amo con todo mi corazón. Feliz Día de la Novia ✨</textarea>
+    <button class="action-btn love modal-send" id="sendWhatsapp">Enviar por WhatsApp 💬</button>
+  </div>
+</div>
+
+<audio id="audio" src="Zoé - Arrullo De Estrellas.mp3" preload="metadata"></audio>
+
+<script>
+/* ---------------------------------------------------
+   CONFIGURA AQUÍ el número de WhatsApp de Dani
+   Formato internacional sin "+" ni espacios, ej: 50212345678
+--------------------------------------------------- */
+const WHATSAPP_NUMBER = ""; // <-- coloca aquí el número
+
+/* ---------- Fondo decorativo ---------- */
+(function buildDecor(){
+  const container = document.getElementById('bg-decor');
+  const stars = ['✦','✧','✩','⋆'];
+  const hearts = ['♥','❤'];
+  const skates = ['🛼'];
+  const total = window.innerWidth < 480 ? 22 : 34;
+
+  for(let i=0;i<total;i++){
+    const el = document.createElement('span');
+    const type = Math.random();
+    let symbol, cls;
+    if(type < 0.45){ symbol = stars[Math.floor(Math.random()*stars.length)]; cls='star'; }
+    else if(type < 0.75){ symbol = stars[Math.floor(Math.random()*stars.length)]; cls='sparkle'; }
+    else if(type < 0.92){ symbol = hearts[Math.floor(Math.random()*hearts.length)]; cls='heart'; }
+    else { symbol = skates[0]; cls='skate'; }
+
+    el.textContent = symbol;
+    el.className = 'decor-item ' + cls;
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = Math.random()*100 + 'vh';
+    el.style.fontSize = (cls==='skate' ? (18+Math.random()*10) : (10+Math.random()*14)) + 'px';
+    el.style.animationDelay = (Math.random()*6) + 's';
+    if(cls==='heart'){
+      el.style.animationDuration = (8+Math.random()*10)+'s';
+      el.style.bottom = '-10vh';
+      el.style.top = 'auto';
+    }
+    container.appendChild(el);
+  }
+})();
+
+/* ---------- Frases rotativas ---------- */
+const quotes = [
+  '"El amor verdadero es como las estrellas: no siempre las ves, pero siempre están ahí."',
+  '"Contigo hasta el silencio suena a canción."',
+  '"Eres la melodía que no sabía que necesitaba."',
+  '"Brillas distinto, mi vida."',
+  '"El destino nos regaló este instante y yo elijo vivirlo contigo."'
+];
+let qi = 0;
+const quoteEl = document.getElementById('quote');
+setInterval(()=>{
+  qi = (qi+1) % quotes.length;
+  quoteEl.style.opacity = 0;
+  quoteEl.style.transform = 'translateY(6px)';
+  setTimeout(()=>{
+    quoteEl.textContent = quotes[qi];
+    quoteEl.style.opacity = 1;
+    quoteEl.style.transform = 'translateY(0)';
+  }, 400);
+}, 5000);
+
+/* ---------- Reproductor de audio ---------- */
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const playerCard = document.getElementById('playerCard');
+const vinyl = document.getElementById('vinyl');
+const progress = document.getElementById('progress');
+const currentTimeEl = document.getElementById('currentTime');
+const durationEl = document.getElementById('duration');
+const volume = document.getElementById('volume');
+
+function formatTime(sec){
+  if(isNaN(sec)) return '0:00';
+  const m = Math.floor(sec/60);
+  const s = Math.floor(sec%60).toString().padStart(2,'0');
+  return `${m}:${s}`;
+}
+
+function paintProgressTrack(){
+  const val = progress.value;
+  const max = progress.max || 100;
+  const pct = max > 0 ? (val/max)*100 : 0;
+  progress.style.background = `linear-gradient(to right, var(--pink-deep) ${pct}%, #f1e2ee ${pct}%)`;
+}
+
+audio.addEventListener('loadedmetadata', ()=>{
+  progress.max = audio.duration || 0;
+  durationEl.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener('timeupdate', ()=>{
+  if(!progress.dragging){
+    progress.value = audio.currentTime;
+    paintProgressTrack();
+  }
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+});
+
+audio.addEventListener('ended', ()=>{
+  playerCard.classList.remove('playing');
+  vinyl.classList.remove('spin');
+});
+
+playBtn.addEventListener('click', ()=>{
+  if(audio.paused){
+    audio.play().catch(()=>{});
+    playerCard.classList.add('playing');
+    vinyl.classList.add('spin');
+  } else {
+    audio.pause();
+    playerCard.classList.remove('playing');
+    vinyl.classList.remove('spin');
+  }
+});
+
+progress.addEventListener('input', ()=>{
+  progress.dragging = true;
+  currentTimeEl.textContent = formatTime(progress.value);
+  paintProgressTrack();
+});
+progress.addEventListener('change', ()=>{
+  audio.currentTime = progress.value;
+  progress.dragging = false;
+});
+
+volume.addEventListener('input', ()=>{
+  audio.volume = volume.value;
+});
+audio.volume = volume.value;
+
+/* ---------- Carta desplegable ---------- */
+const letterToggle = document.getElementById('letterToggle');
+const letter = document.getElementById('letter');
+letterToggle.addEventListener('click', ()=>{
+  const isOpen = letter.classList.toggle('open');
+  letterToggle.textContent = isOpen ? '💌 Cerrar la carta' : '💌 Leer la carta';
+  if(isOpen){ letter.scrollIntoView({behavior:'smooth', block:'center'}); }
+});
+
+/* ---------- Modal de mensaje de amor ---------- */
+const loveBtn = document.getElementById('loveBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+const sendWhatsapp = document.getElementById('sendWhatsapp');
+const loveMessage = document.getElementById('loveMessage');
+const heartFx = document.getElementById('heartFx');
+let heartInterval = null;
+
+function spawnHeart(){
+  const span = document.createElement('span');
+  span.textContent = Math.random() > 0.5 ? '♥' : '💛';
+  span.style.left = (10 + Math.random()*80) + '%';
+  span.style.fontSize = (14 + Math.random()*16) + 'px';
+  span.style.animationDuration = (2.4 + Math.random()*1.6) + 's';
+  heartFx.appendChild(span);
+  setTimeout(()=> span.remove(), 3200);
+}
+
+function openModal(){
+  modalOverlay.classList.add('show');
+  heartInterval = setInterval(spawnHeart, 280);
+}
+function closeModal(){
+  modalOverlay.classList.remove('show');
+  clearInterval(heartInterval);
+}
+
+loveBtn.addEventListener('click', openModal);
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
+
+sendWhatsapp.addEventListener('click', ()=>{
+  const text = encodeURIComponent(loveMessage.value.trim() || 'Dani, mi vida, te amo ✨');
+  const url = WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+    : `https://wa.me/?text=${text}`;
+  window.open(url, '_blank');
+});
+</script>
+
+</body>
+</html>
